@@ -1,0 +1,12 @@
+{
+  "name": "corners-apart-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:coverage": "node tools/corners-check.mjs coverage"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1",
+    "v8-to-istanbul": "9.3.0"
+  }
+}
