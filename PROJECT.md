@@ -153,12 +153,19 @@ If you run out of moves before the robots, choose **Speed up** to watch the rema
 
 ## Source guide
 
-The project contains two files.
+The entire playable game fits in one HTML file. The repository also contains documentation and automated checks.
 
 | File | Purpose |
 | --- | --- |
 | `Corners Apart.html` | The playable game and its complete source, including artwork and audio. Edit this file directly and reload it in a browser to test changes. |
 | `PROJECT.md` | This guide to the rules, controls, implementation and testing. |
+| [package.json](./package.json) | Development dependencies for browser testing and the `npm run test:coverage` command. |
+| [tools/corners-check.mjs](./tools/corners-check.mjs) | Runs the Playwright suites in [game.mjs](./tools/game.mjs), [save.mjs](./tools/save.mjs) and [browser.mjs](./tools/browser.mjs) against a temporary copy of the game. |
+| [tools/web-check.config.psd1](./tools/web-check.config.psd1) | Maps the shared Web-check PowerShell commands to this game's test suites. |
+
+To run the basic checks with Node.js and Chrome installed, run `npm ci` in the repository root, then `node tools/corners-check.mjs tc`. On a machine with the shared Web-check runner, `tc -Full` also covers complete matches, saved data, layouts and offline distribution. Run `a11y` through Web-check so the runner supplies its axe-core script as the final argument.
+
+The separate [DeepSec workspace](./.deepsec/package.json) is for security reviews. On Windows, its patched Codex runner uses the MXC sandbox, so those reviews require a host with MXC support.
 
 The game uses CSS, inline SVG, two plain JavaScript blocks and browser APIs. It requires no dependency installation or build step. It makes no external asset requests and uses no remote services or analytics. There is no account system or online multiplayer.
 
